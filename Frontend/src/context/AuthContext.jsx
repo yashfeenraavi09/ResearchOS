@@ -36,6 +36,7 @@ export function AuthProvider({ children }) {
             password,
             options: {
                 data: metadata, // e.g. { full_name, org }
+                emailRedirectTo: window.location.origin,
             },
         });
         return { data, error };

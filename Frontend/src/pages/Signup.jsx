@@ -181,6 +181,8 @@ export default function Signup({ onSuccess, onLogin, onBack }) {
         setLoading(false);
         if (error) {
             setError(error.message || 'Sign up failed. Please try again.');
+        } else if (data?.user?.identities?.length === 0) {
+            setError('An account with this email already exists. Please sign in or continue with Google.');
         } else if (data?.user && !data.session) {
             // Email confirmation required — Supabase sent a confirmation email
             setConfirmationSent(true);
